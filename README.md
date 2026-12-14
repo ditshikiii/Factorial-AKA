@@ -22,8 +22,8 @@ Kelas IF-05-04
 | No. | Nama | NIM |
 |---|---|---|
 | 1 | Moreno Maheswara Anggoro | 108072500044 |
-| 2 | [Nama anggota 2] | [NIM] |
-| 3 | [Nama anggota 3] | [NIM] |
+| 2 | Auzan Aditya F | 108072500004 |
+| 3 | Arian Zakky Choiruli | 1080725000 |
 
 ## Studi kasus
 
