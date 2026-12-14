@@ -1,0 +1,26 @@
+TUGAS BESAR ANALISIS KOMPLEKSITAS ALGORITMA — SEMESTER GANJIL 2026/2027
+Perhitungan Banyaknya Kemungkinan Susunan Formasi Pemain Sepak Bola dari N Pemain
+Berskala Dataset FIFA17 Menggunakan Algoritma Faktorial Iteratif dan Rekursif
+
+Banyak susunan formasi = P(N, 11) = N! / (N - 11)!
+
+ISI FOLDER
+1_Laporan/
+    Laporan tugas besar (Word dan PDF), mengikuti template laporan AKA.
+2_Aplikasi/
+    Aplikasi_Hitung_Formasi.html — aplikasi lengkap dalam satu file.
+    Cara membuka: klik dua kali, buka dengan Chrome, Edge, atau Firefox.
+    Tidak perlu instalasi atau internet. Versi daring:
+    https://claude.ai/artifact/M49FxjHedG8WzPUv84y1LL
+3_Kode_Sumber/
+    Kode sumber aplikasi (sama dengan repositori GitHub).
+    src/faktorial.cpp      algoritma faktorial iteratif dan rekursif (C++)
+    index.html, css/, js/  antarmuka web
+    build.sh               kompilasi C++ ke WebAssembly
+    README.md              penjelasan dan cara menjalankan
+    Program konsol: g++ -O2 -std=c++17 src/faktorial.cpp -o faktorial
+4_Data_Pengujian/
+    Data mentah hasil pengukuran yang dipakai di laporan (Bab IV dan Lampiran),
+    serta grafik perbandingan running time.
+
+Sumber data: FIFA Player Stats Database (FIFA17_official_data.csv), Kaggle.

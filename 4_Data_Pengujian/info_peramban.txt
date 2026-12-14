@@ -1,0 +1,4 @@
+Peramban: Chromium 158.0.8127.107
+N terbesar yang masih berhasil (rekursif, P(N,11)): 24964
+Kedalaman maksimum tahap faktorial saja: 53469
+Metode: minimal 300 ms per N per algoritma, pemanasan 200 ms, 3 putaran, median.
