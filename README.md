@@ -23,7 +23,7 @@ Kelas IF-05-04
 |---|---|---|
 | 1 | Moreno Maheswara Anggoro | 108072500044 |
 | 2 | Auzan Aditya F | 108072500004 |
-| 3 | Arian Zakky Choiruli | 1080725000 |
+| 3 | Arian Zakky Choiruli | 108072500051 |
 
 ## Studi kasus
 
