@@ -935,7 +935,7 @@ function multi(){
   const L=Hs.list||[];$("hmulti").hidden=L.length<2;if(L.length<2)return;
   const P={it:'<span class="pill p-it">Iteratif</span>',rc:'<span class="pill p-rc">Rekursif</span>',dr:'<span class="pill p-dr">Seri</span>'};
   $("hmb").innerHTML=L.map(n=>{const r=Hs.res[n],o=r.out,t=m=>o[m]?(o[m].err?'<td class="so">'+o[m].err+'</td>':'<td>'+ms(o[m].t)+'</td>'):'<td>–</td>';
-    const w=o.it&&o.rc&&o.it.t!=null&&o.rc.t!=null?(o.rc.t/o.it.t>1.05?"it":o.rc.t/o.it.t<0.95?"rc":"dr"):(o.rc&&o.rc.err&&o.it&&!o.it.err?"it":null);
+    const w=o.it&&o.rc&&o.it.t!=null&&o.rc.t!=null?(o.rc.t/o.it.t>(n<1000?1.25:1.05)?"it":o.rc.t/o.it.t<1/(n<1000?1.25:1.05)?"rc":"dr"):(o.rc&&o.rc.err&&o.it&&!o.it.err?"it":null);
     return '<tr data-sel="'+n+'"'+(n===Hs.n?' class="on"':'')+' tabindex="0"><td><b>'+nf(n)+'</b>'+(NLH[n]?'<span class="nl">'+NLH[n]+'</span>':'')+'</td><td class="fnum">'+(r.str?fmtStr(r.str):"–")+'</td>'+t("it")+t("rc")+'<td>'+(w?P[w]:"–")+'</td></tr>'}).join("");
   $("hmb").querySelectorAll("[data-sel]").forEach(tr=>{tr.onclick=()=>tampil(+tr.dataset.sel);tr.onkeydown=e=>{if(e.key==="Enter")tampil(+tr.dataset.sel)}});
 }
@@ -951,8 +951,8 @@ function tampil(n){
   const NM={it:["p-it","Iteratif","perulangan for · "+nf(n-1)+" perkalian, "+nf(Math.max(0,n-12))+" pembagian"],rc:["p-rc","Rekursif","sampai "+nf(n)+" tingkat pemanggilan"]};
   $("halgs").innerHTML=modes.map(m=>{const o=out[m],a=NM[m];return '<div class="alg'+(o.err?' bad':'')+'"><span class="pill '+a[0]+'">'+a[1]+'</span><span>'+a[2]+'</span><b>'+(o.err?"Gagal: "+o.err:ms(o.t)+" ms")+'</b></div>'}).join("");
   let v="";
-  if(out.it&&out.rc&&!out.it.err&&!out.rc.err){const same=out.it.sig===out.rc.sig,q=out.rc.t/out.it.t;
-    v=(same?"✓ Kedua algoritma menghasilkan angka yang sama. ":"⚠ Hasil kedua algoritma berbeda. ")+(q>1.05?"Iteratif "+nf(q,{maximumFractionDigits:2})+"× lebih cepat.":q<0.95?"Rekursif "+nf(1/q,{maximumFractionDigits:2})+"× lebih cepat.":"Waktunya hampir sama.")+(n<1000?" Selisih sekecil ini mudah dipengaruhi kondisi komputer.":"")}
+  if(out.it&&out.rc&&!out.it.err&&!out.rc.err){const same=out.it.sig===out.rc.sig,q=out.rc.t/out.it.t,th=n<1000?1.25:1.05;
+    v=(same?"✓ Kedua algoritma menghasilkan angka yang sama. ":"⚠ Hasil kedua algoritma berbeda. ")+(q>th?"Iteratif "+nf(q,{maximumFractionDigits:2})+"× lebih cepat.":q<1/th?"Rekursif "+nf(1/q,{maximumFractionDigits:2})+"× lebih cepat.":"Waktunya hampir sama.")+(n<1000?" Selisih sekecil ini mudah dipengaruhi kondisi komputer.":"")}
   else if(out.rc&&out.rc.err)v="Rekursif gagal karena tumpukan pemanggilan (call stack) penuh setelah sekitar puluhan ribu tingkat. Iteratif tidak mengalami ini.";
   $("hver").textContent=v;
   $("hmb").querySelectorAll("[data-sel]").forEach(tr=>tr.classList.toggle("on",+tr.dataset.sel===n));
@@ -964,11 +964,16 @@ function titikN(n){if(n<=18){const a=[];for(let v=11;v<=n;v++)a.push(v);return a
   const a=new Set();for(let i=0;i<8;i++)a.add(Math.round(11*Math.pow(n/11,i/7)));return [...a].sort((x,y)=>x-y)}
 async function grafikN(list,modes){
   const n=Math.max(...list),pts=(list.length>1?[...list].sort((x,y)=>x-y):titikN(n)).map(v=>({n:v}));
-  for(let k=0;k<pts.length;k++){const pt=pts[k];
+  /* Pemanasan 200 ms, lalu tiap titik diukur 3 putaran dengan urutan algoritma bergantian, dan diambil median.
+     Satu kali ukur saja mudah terganggu kondisi komputer sehingga angkanya berubah-ubah tiap klik. */
+  {const t0=performance.now();do{it(50);rc(50)}while(performance.now()-t0<200)}
+  for(let k=0;k<pts.length;k++){const pt=pts[k],S={it:[],rc:[]};
     $("hstat").textContent="Mengukur waktu: N = "+nf(pt.n)+" ("+(k+1)+" dari "+pts.length+")…";await tick();
-    for(const m of modes){const f=m==="it"?it:rc;
-      try{pt[m]=ukur(()=>f(pt.n),100)}catch(e){pt[m+"E"]=true}
-      await tick()}
+    for(let r=0;r<3;r++){
+      for(const m of (r%2?[...modes].reverse():modes)){if(pt[m+"E"])continue;const f=m==="it"?it:rc;
+        try{S[m].push(ukur(()=>f(pt.n),100))}catch(e){pt[m+"E"]=true}
+        await tick()}}
+    modes.forEach(m=>{if(S[m].length)pt[m]=median(S[m])});
   }
   Hs.chart={pts,modes,n};drawF();
   const f=pts[0],l=pts[pts.length-1];let t="";
