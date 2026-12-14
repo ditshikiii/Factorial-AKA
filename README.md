@@ -130,12 +130,10 @@ Temuan utama:
 
 ```
 .
-├── 1_Laporan/
-│   ├── Laporan_Tugas_Besar_AKA_Faktorial_Formasi_Pemain.docx
-│   └── Laporan_Tugas_Besar_AKA_Faktorial_Formasi_Pemain.pdf
-├── 2_Aplikasi/
+
+├── 1_Aplikasi/
 │   └── Aplikasi_Hitung_Formasi.html     # aplikasi versi satu berkas, buka langsung di peramban
-├── 3_Kode_Sumber/
+├── 2_Kode_Sumber/
 │   ├── index.html                       # halaman aplikasi
 │   ├── css/style.css                    # tampilan
 │   ├── js/app.js                        # antarmuka, pengukuran waktu, tabel, grafik
@@ -146,7 +144,7 @@ Temuan utama:
 │   ├── scripts/olah_dataset.py          # pengolah dataset FIFA17
 │   ├── build.sh                         # kompilasi C++ ke WebAssembly
 │   └── README.md                        # petunjuk khusus kode sumber
-├── 4_Data_Pengujian/
+├── 3_Data_Pengujian/
 │   ├── hasil_peramban_3_putaran.csv     # hasil di peramban (3 putaran, median)
 │   ├── hasil_program_konsol_median.csv  # hasil program konsol C++
 │   ├── batas_stack_rekursif.csv         # batas stack rekursif pada berbagai ukuran stack
